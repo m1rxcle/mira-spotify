@@ -134,10 +134,9 @@ function generateTokens(id) {
 function setCookies(res, value, expires) {
 	res.cookie("refreshToken", value, {
 		httpOnly: true,
-		domain: process.env.COOKIE_DOMAIN,
 		expires,
 		secure: process.env.NODE_ENV === "production",
-		sameSite: "lax",
+		sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 	})
 }
 
