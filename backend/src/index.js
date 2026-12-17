@@ -25,9 +25,11 @@ const port = process.env.PORT
 app.use(cookieParser())
 app.use(passport.initialize())
 
+const allowedOrigins = ["http://localhost:3000", "https://react-spotify-front.vercel.app"]
+
 app.use(
 	cors({
-		origin: process.env.NODE_ENV === "production" ? process.env.CLIENT_URL : process.env.CLIENT_DEV_URL,
+		origin: allowedOrigins,
 		credentials: true,
 	}),
 )
