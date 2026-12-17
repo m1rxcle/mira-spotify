@@ -14,6 +14,7 @@ export const RegisterPage = () => {
 				<div className="flex flex-col justify-center items-center">
 					<div className="grid grid-cols-1 lg:grid-cols-2 justify-between items-start gap-10">
 						<AuthTemplate firstName={takeFirstName} lastName={takeLastName} email={takeEmail} />
+
 						<div>
 							<RegisterForm
 								setTakeFirstName={setTakeFirstName}

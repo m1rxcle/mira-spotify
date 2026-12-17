@@ -17,24 +17,23 @@ export const getMe = async (req, res) => {
 	}
 }
 
-export const getAllUsers = async (req, res) => {
-	try {
-		const currentUserId = req.user.id
-		if (!currentUserId) return res.status(401).json({ message: "Unauthorized" })
-		const users = await User.find({ _id: { $ne: currentUserId } })
-		if (!users) {
-			return res.status(404).json({ message: "No users found" })
-		}
+// export const getAllUsers = async (req, res) => {
+// 	try {
+// 		const currentUserId = req.user.id
+// 		if (!currentUserId) return res.status(401).json({ message: "Unauthorized" })
+// 		const users = await User.find({ _id: { $ne: currentUserId } })
+// 		if (!users) {
+// 			return res.status(404).json({ message: "No users found" })
+// 		}
 
-		res.status(200).json(users)
-	} catch (error) {
-		res.status(500).json({ message: "Server error", error: error.message })
-		console.error("Error fetching users:", error)
-	}
-}
+// 		res.status(200).json(users)
+// 	} catch (error) {
+// 		res.status(500).json({ message: "Server error", error: error.message })
+// 		console.error("Error fetching users:", error)
+// 	}
+// }
 
 export const getUsersFeatures = async (req, res) => {
-	console.log(req.user)
 	try {
 		const currentUserId = req.user.id
 		if (!currentUserId) return res.status(401).json({ message: "Unauthorized" })

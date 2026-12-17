@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import React, { type Dispatch, type SetStateAction } from 'react'
+import React, { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -18,6 +18,7 @@ import {
 import { Input } from '@/shared/components/ui/input'
 import { RegisterSchema, type RegisterSchemaType } from '@/shared/schemas/register-schema'
 import { useIsLoadingRegister, useSetRegisterValues } from '@/shared/store/use-auth-store'
+import { useMascotStore } from '@/shared/store/use-mascot-store'
 interface Props {
 	setTakeFirstName: Dispatch<SetStateAction<string>>
 	setTakeLastName: Dispatch<SetStateAction<string>>
@@ -29,8 +30,29 @@ export const RegisterForm: React.FC<Props> = ({
 	setTakeFirstName,
 	setTakeLastName,
 }) => {
-	const [showPassword, setShowPassword] = React.useState(false)
-	const [showRepeatPassword, setShowRepeatPassword] = React.useState(false)
+	const [showPassword, setShowPassword] = useState(false)
+	const [showRepeatPassword, setShowRepeatPassword] = useState(false)
+
+	const { setIsInputFocused, setPasswordInputFocused } = useMascotStore()
+
+	const inputRef = useRef<HTMLFormElement>(null)
+
+	useEffect(() => {
+		const handleClickAway = (event: MouseEvent) => {
+			if (inputRef.current && !inputRef.current.contains(event.target as Node)) {
+				setIsInputFocused(false)
+				setPasswordInputFocused(false)
+			}
+		}
+
+		document.addEventListener('mousedown', handleClickAway)
+
+		console.log('Click away')
+
+		return () => {
+			document.removeEventListener('mousedown', handleClickAway)
+		}
+	}, [setIsInputFocused, setPasswordInputFocused])
 
 	const router = useNavigate()
 	const setRegisterValues = useSetRegisterValues()
@@ -59,7 +81,7 @@ export const RegisterForm: React.FC<Props> = ({
 	}
 	return (
 		<Form {...form}>
-			<form className="grid gap-2 space-y-2" onSubmit={form.handleSubmit(onSubmit)}>
+			<form ref={inputRef} className="grid gap-2 space-y-2" onSubmit={form.handleSubmit(onSubmit)}>
 				<FormField
 					control={form.control}
 					name="firstName"
@@ -76,6 +98,10 @@ export const RegisterForm: React.FC<Props> = ({
 										id="firstName"
 										type="text"
 										placeholder="Alan"
+										onFocus={() => {
+											setPasswordInputFocused(false)
+											setIsInputFocused(true)
+										}}
 										{...field}
 										onInput={(e) => {
 											e.preventDefault()
@@ -108,6 +134,10 @@ export const RegisterForm: React.FC<Props> = ({
 										e.preventDefault()
 										setTakeLastName(e.currentTarget.value)
 									}}
+									onFocus={() => {
+										setPasswordInputFocused(false)
+										setIsInputFocused(true)
+									}}
 								/>
 							</FormControl>
 							<FormMessage />
@@ -134,6 +164,10 @@ export const RegisterForm: React.FC<Props> = ({
 										e.preventDefault()
 										setTakeEmail(e.currentTarget.value)
 									}}
+									onFocus={() => {
+										setPasswordInputFocused(false)
+										setIsInputFocused(true)
+									}}
 								/>
 							</FormControl>
 							<FormMessage />
@@ -157,6 +191,7 @@ export const RegisterForm: React.FC<Props> = ({
 										type={showPassword ? 'text' : 'password'}
 										placeholder="***********"
 										{...field}
+										onFocus={() => setPasswordInputFocused(true)}
 									/>
 									<ShowPasswordButton
 										setShowPassword={setShowPassword}
@@ -187,6 +222,7 @@ export const RegisterForm: React.FC<Props> = ({
 										type={showRepeatPassword ? 'text' : 'password'}
 										placeholder="***********"
 										{...field}
+										onFocus={() => setPasswordInputFocused(true)}
 									/>
 									<ShowPasswordButton
 										setShowPassword={setShowRepeatPassword}

@@ -1,19 +1,20 @@
-import express from "express"
 import dotenv from "dotenv"
+import express from "express"
 
-import { connectDB } from "./lib/db.js"
+import cookieParser from "cookie-parser"
+import cors from "cors"
 import fileUpload from "express-fileupload"
 import path from "path"
-import cors from "cors"
-import cookieParser from "cookie-parser"
+import { connectDB } from "./lib/db.js"
 
-import userRoutes from "./routes/user.route.js"
-import authRoutes from "./routes/auth.route.js"
+import passport from "./config/passport.js"
 import adminRoutes from "./routes/admin.route.js"
-import songRoutes from "./routes/song.route.js"
 import albumRoutes from "./routes/album.route.js"
-import statsRoutes from "./routes/stats.route.js"
+import authRoutes from "./routes/auth.route.js"
 import searchRoutes from "./routes/search.route.js"
+import songRoutes from "./routes/song.route.js"
+import statsRoutes from "./routes/stats.route.js"
+import userRoutes from "./routes/user.route.js"
 
 dotenv.config()
 
@@ -22,12 +23,13 @@ const __dirname = path.resolve()
 const port = process.env.PORT
 
 app.use(cookieParser())
+app.use(passport.initialize())
 
 app.use(
 	cors({
 		origin: "http://localhost:3000",
 		credentials: true,
-	})
+	}),
 )
 
 app.use(express.json()) // to parse req.body as JSON
@@ -38,7 +40,7 @@ app.use(
 		tempFileDir: path.join(__dirname, "tmp"),
 		createParentPath: true,
 		limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB limit
-	})
+	}),
 )
 
 app.use("/api/users", userRoutes)

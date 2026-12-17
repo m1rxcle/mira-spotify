@@ -1,0 +1,101 @@
+.mascot {
+	position: relative;
+	width: 200px;
+	aspect-ratio: 1;
+	margin: 0 auto;
+}
+
+.mascot img {
+	position: absolute;
+	height: auto;
+	user-select: none;
+	pointer-events: none;
+}
+
+/* Head */
+
+.mascot-head {
+	width: 100%;
+	inset: 0;
+	z-index: 1;
+}
+
+/* Eyes */
+
+.mascot-eye {
+	position: absolute;
+	overflow: hidden;
+	z-index: 2;
+}
+
+.mascot-eye img {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	object-fit: fill;
+	overflow: hidden;
+}
+
+/* Left eye */
+
+.mascot-left-eye {
+	width: 24%;
+	height: 24%;
+	left: 35%;
+	top: 28%;
+}
+
+/* Right eye */
+
+.mascot-right-eye {
+	width: 20%;
+	height: 25%;
+	left: 68%;
+	top: 22%;
+}
+
+/* Pupils */
+
+.mascot-eye .pupil {
+	width: 50%;
+	height: 52%;
+	left: 19%;
+	top: 24%;
+	z-index: 3;
+	object-fit: contain;
+	transition: transform 0.08s ease-out;
+	will-change: transform;
+}
+
+.mascot-eye-content {
+	position: absolute;
+	inset: 0;
+	transform: scaleY(1);
+	transform-origin: center;
+	transition: transform 200ms ease-in-out;
+}
+
+.mascot-eye.closed .mascot-eye-content {
+	transform: scaleY(0.001);
+}
+
+/* Mouth */
+
+.mascot-mouth-wrapper {
+	position: absolute;
+	width: 15%;
+	height: 15%;
+	left: 60%;
+	top: 50%;
+	z-index: 4;
+}
+
+.mascot-mouth {
+	width: 100%;
+	opacity: 0;
+	transition: opacity 300ms ease-in-out;
+}
+
+.mascot-mouth.active {
+	opacity: 1;
+}

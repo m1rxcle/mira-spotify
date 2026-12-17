@@ -30,13 +30,13 @@ export const ProfilePage: React.FC<Props> = ({ className }) => {
 			<div className="w-full h-full">
 				<div className="flex flex-col justify-center items-center pt-10 gap-10 px-4">
 					<div className="flex flex-col  justify-center items-center">
-						<ProfileImage size={100} imageUrl={user.imageUrl || ''} />
+						<ProfileImage imageSize={200} size={100} imageUrl={user.imageUrl || ''} />
 						<h1 className="text-xl font-semibold mb-5">{user.fullName}</h1>
 						<motion.div
 							transition={{ type: 'spring', damping: 15, stiffness: 300 }}
 							whileHover={{ scale: 1.05, y: -2 }}
 							whileTap={{ scale: 0.9, y: 2 }}
-							className="flex cursor-pointer items-center justify-center border-2 border-zinc-800 rounded-2xl hover:border-red-500/50 hover:bg-red-500/50 transition-colors ease-in-out duration-300"
+							className="flex cursor-pointer items-center justify-center  border-2 border-zinc-800 rounded-2xl hover:border-red-500/50 hover:bg-red-500/50 transition-colors ease-in-out duration-300"
 						>
 							<div
 								onClick={() => handleLogOut()}
@@ -49,7 +49,7 @@ export const ProfilePage: React.FC<Props> = ({ className }) => {
 						</motion.div>
 					</div>
 					<Card className="bg-zinc-700/40 backdrop-blur-md rounded-xl w-full md:w-2/3 lg:w-1/2 shadow-xs shadow-gray-500/30">
-						<CardContent className="flex flex-col justify-start items-start gap-3">
+						<CardContent className="relative flex flex-col justify-start items-start gap-3">
 							<h1 className="text-center mx-auto text-2xl font-semibold">Your profile data</h1>
 							<div>
 								<p className="text-lg font-semibold">

@@ -1,9 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 
+import Mascot from '../../maskot/maskot'
 import { EmailPreview } from './email-preview'
 import { NamePreview } from './name-preview'
-import { ProfileImage } from '../profile/profile-image'
 
 import { cn } from '@/shared/lib/utils'
 
@@ -18,8 +18,6 @@ interface Props {
 const OAuthButtonsAuth = React.lazy(() => import('./oauth-buttons-auth'))
 
 export const AuthTemplateComponent: React.FC<Props> = ({ isLogin, firstName, lastName, email }) => {
-	console.log('Rerender AuthTemplate')
-
 	return (
 		<div className={cn(`${isLogin && 'justify-start h-full'}`, 'flex flex-col ')}>
 			<div>
@@ -34,7 +32,7 @@ export const AuthTemplateComponent: React.FC<Props> = ({ isLogin, firstName, las
 					{isLogin ? (
 						<span>Continue listen your favorite music after logging in your account.</span>
 					) : (
-						<span>Its a place where you can find the best music for your favorite artists</span>
+						<span>Its a place where you can find the best music from your favorite artists</span>
 					)}
 				</h3>
 
@@ -84,7 +82,8 @@ export const AuthTemplateComponent: React.FC<Props> = ({ isLogin, firstName, las
 				{!isLogin && (
 					<div className="flex flex-col   items-center">
 						<div className="mb-5">
-							<ProfileImage size={100} />
+							{/* <ProfileImage size={100} /> */}
+							<Mascot />
 						</div>
 						<NamePreview firstName={firstName} lastName={lastName} />
 						<EmailPreview email={email} />

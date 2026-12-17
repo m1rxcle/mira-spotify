@@ -1,13 +1,15 @@
 import { useEffect } from 'react'
 
-import { useAccessToken, useAuthStore } from '../store/use-auth-store'
+import { useAuthStore } from '../store/use-auth-store'
 import { useUserStore } from '../store/use-user-store'
 
+/**
+ *  This hook  is used to refresh the access token and fetch the user
+ *  when the component mounts
+ *
+ */
+
 export const useInitUser = () => {
-	const accessToken = useAccessToken()
-
-	console.log('refreshing access token', accessToken)
-
 	useEffect(() => {
 		const fetchUser = async () => {
 			const success = await useAuthStore.getState().refreshAccessToken()

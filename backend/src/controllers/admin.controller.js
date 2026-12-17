@@ -1,25 +1,38 @@
-import { Song } from "../models/song.model.js"
-import { Album } from "../models/album.model.js"
+import fs from "fs/promises"
+import { deleteFromCloudinary } from "../lib/delete-from-cloudinary.js"
 import { uploadToCloudinary } from "../lib/upload-to-cloudinary.js"
+import { Album } from "../models/album.model.js"
+import { Song } from "../models/song.model.js"
+import { User } from "../models/user.model.js"
 
 export const createSong = async (req, res) => {
+	const files = req.files ? [req.files.audioFile, req.files.imageFile].filter(Boolean) : []
+
 	try {
-		if (!req.files || !res.files.audioFile || !req.file.imageFile) return res.status(400).json({ message: "Please upload all files" })
+		if (!req.files || !req.files.audioFile || !req.files.imageFile) return res.status(400).json({ message: "Please upload all files" })
 		const { title, artist, albumId, duration } = req.body
+
+		const existingSong = await Song.findOne({ title, artist })
+
+		if (existingSong) {
+			return res.status(400).json({ message: "Song already exists" })
+		}
 
 		const audioFile = req.files.audioFile
 		const imageFile = req.files.imageFile
 
-		const audioUrl = await uploadToCloudinary(audioFile)
-		const imageUrl = await uploadToCloudinary(imageFile)
+		const audioUrl = await uploadToCloudinary(audioFile, "ReactSpoty/SongsForReactSpoty")
+		const imageUrl = await uploadToCloudinary(imageFile, "ReactSpoty/ImageForReactSpoty")
 
 		const song = new Song({
 			title,
 			artist,
 			albumId: albumId || null,
-			duration,
-			audioUrl,
-			imageUrl,
+			imageUrl: imageUrl.url,
+			imagePublicId: imageUrl.public_id,
+			audioUrl: audioUrl.url,
+			audioPublicId: audioUrl.public_id,
+			duration: Number(duration),
 		})
 
 		await song.save()
@@ -35,6 +48,8 @@ export const createSong = async (req, res) => {
 	} catch (error) {
 		console.error("Error creating song:", error)
 		res.status(500).json({ message: "Server error while creating song" })
+	} finally {
+		await Promise.allSettled(files.map((file) => fs.unlink(file.tempFilePath)))
 	}
 }
 
@@ -48,6 +63,8 @@ export const deleteSong = async (req, res) => {
 				$pull: { songs: song._id },
 			})
 		}
+
+		await deleteFromCloudinary(song)
 
 		await Song.findByIdAndDelete(id)
 
@@ -93,6 +110,34 @@ export const deleteAlbum = async (req, res) => {
 		res.status(200).json({ message: "Album deleted successfully" })
 	} catch (error) {
 		console.log("Error while deleting an Album", error)
+		res.status(500).json({ message: "Internal Server Error" })
+	}
+}
+
+export const getAllUsers = async (req, res) => {
+	try {
+		const users = await User.find()
+
+		if (users.length <= 0) {
+			throw new Error("You dont have any user just yet...")
+		}
+
+		res.status(200).json(users)
+	} catch (error) {
+		console.error("Error getting all users")
+		throw new Error("Error in method <<getAllUsers>>")
+	}
+}
+
+export const deleteUser = async (req, res) => {
+	try {
+		const { id } = req.params
+
+		await User.findByIdAndDelete(id)
+
+		res.status(200).json({ message: "User deleted successfully" })
+	} catch (error) {
+		console.log("Error while deleting user", error)
 		res.status(500).json({ message: "Internal Server Error" })
 	}
 }

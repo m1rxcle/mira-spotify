@@ -14,11 +14,25 @@ const userSchema = new mongoose.Schema(
 			type: String,
 			required: true,
 			unique: true,
+			lowercase: true,
+			trim: true,
 		},
 		password: {
 			type: String,
-			required: true,
+			default: null,
 		},
+		providers: [
+			{
+				name: {
+					type: String,
+					required: true,
+				},
+				providerId: {
+					type: String,
+					required: true,
+				},
+			},
+		],
 		featuredSongs: [
 			{
 				type: mongoose.Schema.Types.ObjectId,
@@ -38,7 +52,7 @@ const userSchema = new mongoose.Schema(
 			},
 		],
 	},
-	{ timestamps: true }
+	{ timestamps: true },
 )
 
 export const User = mongoose.model("User", userSchema)

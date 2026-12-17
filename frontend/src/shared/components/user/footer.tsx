@@ -1,54 +1,48 @@
+const footerLinkClass =
+	'cursor-pointer transition-all duration-300 ease-in-out hover:bg-linear-to-r hover:from-emerald-400 hover:via-green-600 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent'
+
 export const Footer = () => {
 	return (
-		<div className="flex flex-col md:flex-row items-start justify-center gap-4 ">
-			<div className="flex flex-col gap-6">
-				<ul className="flex flex-col gap-3 md:flex-wrap md:flex-row md:gap-1 transition">
-					<li className="pr-6 ">
-						<span className="hover:bg-linear-to-r hover:from-emerald-400 hover:via-green-600 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent cursor-pointer transition-all ease-in-out duration-300">
-							Правообладателям
-						</span>
+		<footer className="flex flex-col items-start justify-between gap-6 md:flex-row">
+			<div className="flex flex-col gap-2">
+				<ul className="flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-x-6 md:gap-y-3">
+					<li>
+						<span className={footerLinkClass}>For Rights Holders</span>
 					</li>
-					<li className="pr-6 ">
-						<span className="hover:bg-linear-to-r hover:from-emerald-400 hover:via-green-600 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent cursor-pointer transition-all ease-in-out duration-300">
-							Пользовательское соглашение
-						</span>
+					<li>
+						<span className={footerLinkClass}>Terms of Service</span>
 					</li>
-					<li className="pr-6 ">
-						<span className="hover:bg-linear-to-r hover:from-emerald-400 hover:via-green-600 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent cursor-pointer transition-all ease-in-out duration-300">
-							Правила рекомендаций (РФ)
-						</span>
+					<li>
+						<span className={footerLinkClass}>Recommendation Guidelines (Russia)</span>
 					</li>
-					<li className="pr-6 ">
-						<span className="hover:bg-linear-to-r hover:from-emerald-400 hover:via-green-600 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent cursor-pointer transition-all ease-in-out duration-300">
-							Политика конфиденциальности
-						</span>
+					<li>
+						<span className={footerLinkClass}>Privacy Policy</span>
 					</li>
-					<li className="pr-6 ">
-						<span className="hover:bg-linear-to-r hover:from-emerald-400 hover:via-green-600 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent cursor-pointer transition-all ease-in-out duration-300">
-							Справка
-						</span>
+					<li>
+						<span className={footerLinkClass}>Help Center</span>
 					</li>
 				</ul>
-				<div className="flex justify-center text-gray-400 mb-0 md:mb-10">
-					<p className="leading-5">
-						Сервис Яндекс Музыка может содержать информацию, не предназначенную для
-						несовершеннолетних. Яндекс Музыка – самая точная система музыкальных рекомендаций. По
-						степени точности подбора персональных рекомендаций для пользователей в РФ среди
-						музыкальных стриминговых сервисов в апреле 2025 года. Основано на данных ООО «Майл дата»
-						по результатам опроса на базе Единой панели данных Ромир среди респондентов в возрасте
-						18-59 лет.
-					</p>
-				</div>
+
+				<p className="mb-0 text-sm leading-5 text-gray-400 md:mb-10">
+					React Spotify is provided for personal, non-commercial use.
+				</p>
 			</div>
-			<div className="flex flex-nowrap flex-col items-start md:items-end w-full text-gray-400 mb-10 md:mb-0 font-bold">
-				<p>© 2026 React Spoty</p>
-				<p className="text-nowrap">
-					Project made by{' '}
-					<a className="bg-radial-to-r cursor-pointer from-blue-800 via-purple-800 to-black text-blue-800 bg-clip-text font-extrabold">
+
+			<div className="flex w-full flex-col items-start gap-2 text-sm font-bold text-gray-400 md:w-auto md:items-end md:mb-0">
+				<p>© 2026 React Spotify</p>
+
+				<p className="whitespace-nowrap">
+					Built by{' '}
+					<a
+						href="https://github.com/m1rxcle"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="z-50 cursor-pointer bg-radial-to-r from-blue-800 via-purple-800 to-black bg-clip-text font-extrabold transition-opacity duration-300 hover:opacity-70"
+					>
 						Miracle
 					</a>
 				</p>
 			</div>
-		</div>
+		</footer>
 	)
 }

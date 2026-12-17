@@ -1,13 +1,25 @@
-import React from 'react'
+import { useEffect } from 'react'
 
-interface Props {
-	className?: string
-}
+import { TableForUsers } from '@/shared/components/admin/users/table-for-users'
+import {
+	useAllUsers,
+	useGetAllUsers,
+	useIsLoadingGetAllUsers,
+} from '@/shared/store/use-admin-store'
 
-export const UsersPage: React.FC<Props> = ({ className }) => {
+export const UsersPage = () => {
+	const getAllUsers = useGetAllUsers()
+	const allUsers = useAllUsers()
+	const isLoadingGetAllUsers = useIsLoadingGetAllUsers()
+
+	useEffect(() => {
+		getAllUsers()
+	}, [getAllUsers])
+
 	return (
-		<div className={className}>
-			<h1>333333333333333333333333</h1>
-		</div>
+		<section className="flex flex-col gap-10 md:px-6 py-6">
+			<h1 className="text-center text-2xl font-bold text-gray-300">All users in your app</h1>
+			<TableForUsers users={allUsers} isLoadingGetAllUsers={isLoadingGetAllUsers} />
+		</section>
 	)
 }

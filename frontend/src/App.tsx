@@ -1,4 +1,6 @@
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
 
 import { AdminLayout } from './layouts/admin-layout'
 import { AuthLayout } from './layouts/auth-layout'
@@ -7,7 +9,7 @@ import { PageTransition } from './shared/animations/page-transition'
 import { GlobalNotFound } from './shared/components/not-found/global-not-found'
 import { useInitUser } from './shared/hooks/use-init-user'
 import { CreateAlbumPage } from './shared/pages/admin/create-album/create-album-page'
-import { CreateSongPage } from './shared/pages/admin/create-song/create-song-page'
+import { SongsPage } from './shared/pages/admin/songs/songs-page'
 import { StatsPage } from './shared/pages/admin/stats/stats-page'
 import { UsersPage } from './shared/pages/admin/users/users-page'
 import AlbumPage from './shared/pages/user/album/album-page'
@@ -21,8 +23,17 @@ import SearchPage from './shared/pages/user/search/search-page'
 
 function App() {
 	useInitUser()
-
+	const navigate = useNavigate()
 	const location = useLocation()
+
+	useEffect(() => {
+		if (location.pathname === '/auth/callback') {
+			navigate('/', { replace: true })
+
+			toast.success('You are successfully logged in your account !')
+		}
+	}, [navigate])
+
 	return (
 		<Routes location={location}>
 			<Route element={<AuthLayout />}>
@@ -82,7 +93,7 @@ function App() {
 			</Route>
 			<Route element={<AdminLayout />}>
 				<Route path="/admin/dashboard" element={<StatsPage />} />
-				<Route path="/admin/songs" element={<CreateSongPage />} />
+				<Route path="/admin/songs" element={<SongsPage />} />
 				<Route path="/admin/albums" element={<CreateAlbumPage />} />
 				<Route path="/admin/users" element={<UsersPage />} />
 			</Route>

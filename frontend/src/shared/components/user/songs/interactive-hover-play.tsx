@@ -15,7 +15,10 @@ const InteractiveHoverPlay = ({
 }) => {
 	return (
 		<div
-			onClick={onClick}
+			onClick={(event) => {
+				event.stopPropagation()
+				onClick?.()
+			}}
 			className="absolute opacity-0 group-hover:opacity-80 transition-opacity duration-300"
 		>
 			{isPlayButtonClicked && isCurrentSong ? (

@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 
 import CurrentAlbumSkeleton from '@/shared/components/skeletons/current-album-skeleton'
+import { Footer } from '@/shared/components/user/footer'
 import RenderSongs from '@/shared/components/user/songs/render-songs'
 import {
 	useCurrentAlbum,
@@ -64,7 +65,7 @@ const AlbumPage = () => {
 
 	return (
 		<div className="h-full w-full ">
-			<div className="relative min-h-full">
+			<div className="relative min-h-full mb-20">
 				<div className="absolute inset-0 bg-linear-to-b from-[#5c5c5c] via-transparent to-transparent pointer-events-none -z-10"></div>
 				<div className="flex flex-col items-start gap-15 px-6 pt-5 md:pt-16">
 					<div className="flex md:flex-row flex-col items-center w-full justify-start gap-5 ">
@@ -123,6 +124,7 @@ const AlbumPage = () => {
 					<div className="w-full">
 						<RenderSongs songs={currentAlbum.songs} className="flex flex-col" />
 					</div>
+					<Footer />
 				</div>
 			</div>
 		</div>

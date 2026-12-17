@@ -102,32 +102,38 @@ export const FeaturesPage = () => {
 						</div>
 					</div>
 					<div className="w-full">
-						<Tabs defaultValue="songs">
-							<TabsList className="w-full md:w-100 transition-all ease-in-out duration-300 ">
-								<TabsTrigger
-									value="songs"
-									className="border-none text-md font-semibold transition-all ease-in-out duration-300 cursor-pointer"
-								>
-									Songs
-								</TabsTrigger>
-								<TabsTrigger
-									value="albums"
-									className="border-none text-md font-semibold transition-all ease-in-out duration-300  cursor-pointer"
-								>
-									Albums
-								</TabsTrigger>
-							</TabsList>
-							<TabsContent value="songs">
-								<div className="w-full mt-10">
-									<RenderSongs songs={featuredSongs} className="flex flex-col" />
-								</div>
-							</TabsContent>
-							<TabsContent value="albums">
-								<div className="w-full mt-10">
-									<RenderFeaturedAlbums albums={featuredAlbums} />
-								</div>
-							</TabsContent>
-						</Tabs>
+						{featuredAlbums.length > 0 ? (
+							<Tabs defaultValue="songs">
+								<TabsList className="w-full md:w-100 transition-all ease-in-out duration-300 ">
+									<TabsTrigger
+										value="songs"
+										className="border-none text-md font-semibold transition-all ease-in-out duration-300 cursor-pointer"
+									>
+										Songs
+									</TabsTrigger>
+									<TabsTrigger
+										value="albums"
+										className="border-none text-md font-semibold transition-all ease-in-out duration-300  cursor-pointer"
+									>
+										Albums
+									</TabsTrigger>
+								</TabsList>
+								<TabsContent value="songs">
+									<div className="w-full mt-10">
+										<RenderSongs songs={featuredSongs} className="flex flex-col" />
+									</div>
+								</TabsContent>
+								<TabsContent value="albums">
+									<div className="w-full mt-10">
+										<RenderFeaturedAlbums albums={featuredAlbums} />
+									</div>
+								</TabsContent>
+							</Tabs>
+						) : (
+							<div className="w-full mt-10">
+								<RenderSongs songs={featuredSongs} className="flex flex-col" />
+							</div>
+						)}
 					</div>
 					<Footer />
 				</div>

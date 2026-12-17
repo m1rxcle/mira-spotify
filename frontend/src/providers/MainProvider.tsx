@@ -6,7 +6,7 @@ const MainProvider = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<BrowserRouter>
 			{children}
-			<Toaster />
+			<Toaster position="top-center" />
 		</BrowserRouter>
 	)
 }

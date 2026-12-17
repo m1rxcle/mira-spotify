@@ -52,14 +52,14 @@ export const LoginForm = () => {
 					name="email"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel htmlFor="name" className="text-xl">
+							<FormLabel htmlFor="email" className="text-xl">
 								Email
 							</FormLabel>
 							<FormControl>
 								<Input
 									disabled={isLoadingLogin}
 									className="h-12 font-medium md:text-xl"
-									id="name"
+									id="email"
 									type="text"
 									placeholder="alan@turing.com"
 									{...field}
@@ -81,7 +81,7 @@ export const LoginForm = () => {
 								<div className="relative flex items-center">
 									<Input
 										disabled={isLoadingLogin}
-										className="font-medium md:text-xl "
+										className="font-medium md:text-xl h-12"
 										id="password"
 										type={showPassword ? 'text' : 'password'}
 										placeholder="***********"

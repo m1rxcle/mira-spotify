@@ -2,6 +2,23 @@ import { Song } from "../models/song.model.js"
 import "dotenv/config"
 export const getAllSongs = async (req, res) => {
 	try {
+		const { query } = req.body
+
+		if (query) {
+			const songs = await Song.find({
+				$or: [
+					{
+						title: { $regex: query, $options: "i" },
+					},
+					{
+						artist: { $regex: query, $options: "i" },
+					},
+				],
+			})
+
+			return res.status(200).json(songs)
+		}
+
 		const songs = await Song.find().sort({ createdAt: -1 })
 
 		if (!songs) {

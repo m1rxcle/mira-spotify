@@ -19,7 +19,7 @@ const NAV_ITEMS = [
 		icon: LayoutDashboard,
 	},
 	{
-		label: 'Create Song',
+		label: 'Songs',
 		href: '/admin/songs',
 		icon: RiMusic2Line,
 	},
@@ -99,11 +99,11 @@ const AdminSideBar = () => {
 									<item.icon className="hover:text-emerald-500 transition-colors ease-in-out duration-700" />
 									<div
 										className={cn(
-											collapsed ? 'opacity-0  w-0 ' : 'lg:opacity-100 lg:scale-100  lg:w-auto',
-											` hover:text-emerald-500 transition-all ease-in-out duration-300 w-0 opacity-0`
+											collapsed ? 'opacity-0  w-0' : 'lg:opacity-100 lg:scale-100 lg:w-auto',
+											` hover:text-emerald-500 transition-all ease-in-out duration-300 w-0 opacity-0 `
 										)}
 									>
-										<span>{item.label}</span>
+										<span className={cn(collapsed ? 'hidden' : 'block')}>{item.label}</span>
 									</div>
 									<HoverPopoverSideBar item={item} collapsed={collapsed} />
 								</div>

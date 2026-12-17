@@ -11,6 +11,7 @@ import tseslint from 'typescript-eslint'
 export default defineConfig([
 	// JS / JSX
 	{
+		ignores: ['dist/**', 'node_modules/**'],
 		files: ['**/*.{js,mjs,cjs,jsx}'],
 		extends: [
 			js.configs.recommended,
@@ -36,6 +37,7 @@ export default defineConfig([
 			// React
 			'react/react-in-jsx-scope': 'off',
 			'react/prop-types': 'off',
+			
 
 			// Hooks
 			'react-hooks/rules-of-hooks': 'error',
@@ -66,6 +68,7 @@ export default defineConfig([
 
 	// TS / TSX
 	{
+		ignores: ['dist/**', 'node_modules/**'],
 		files: ['**/*.{ts,tsx}'],
 		extends: [tseslint.configs.recommended, prettierConfig],
 		plugins: {
@@ -73,6 +76,7 @@ export default defineConfig([
 			prettier: prettierPlugin,
 		},
 		rules: {
+			'@typescript-eslint/no-unused-vars': 'warn',
 			'import/order': [
 				'warn',
 				{

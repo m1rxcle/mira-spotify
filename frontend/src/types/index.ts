@@ -38,6 +38,7 @@ export type RegisterDTO = Omit<RegisterSchemaType, 'repeatPassword'>
 export type LoginDTO = LoginSchemaType
 
 export interface UserData {
+	_id: string
 	fullName: string
 	email: string
 	password: string

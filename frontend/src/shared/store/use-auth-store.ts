@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { create } from 'zustand'
 
 import { useUserStore } from './use-user-store'
@@ -32,8 +33,13 @@ export const useAuthStore = create<AuthStore>()((set) => ({
 			set({ accessToken: data.accessToken, message: data.message, isLoggedIn: true })
 			await useUserStore.getState().setFetchUser()
 			return data
-		} catch (err: any) {
-			const errorMessage = err.response?.data?.message || err.message
+		} catch (err: unknown) {
+			let errorMessage = 'An unexpected error occurred'
+			if (axios.isAxiosError(err)) {
+				errorMessage = err.response?.data?.message || err.message
+			} else if (err instanceof Error) {
+				errorMessage = err.message
+			}
 			set({ message: errorMessage })
 			return { success: false, message: errorMessage }
 		} finally {
@@ -50,8 +56,14 @@ export const useAuthStore = create<AuthStore>()((set) => ({
 			const { data } = await axiosInstance.post('/auth/register', values, { withCredentials: true })
 			set({ accessToken: data.accessToken, message: data.message })
 			return data
-		} catch (err: any) {
-			const errorMessage = err.response?.data?.message || err.message
+		} catch (err: unknown) {
+			let errorMessage = 'An unexpected error occurred'
+			if (axios.isAxiosError(err)) {
+				errorMessage = err.response?.data?.message || err.message
+			} else if (err instanceof Error) {
+				errorMessage = err.message
+			}
+
 			set({ message: errorMessage })
 			return { success: false, message: errorMessage }
 		} finally {

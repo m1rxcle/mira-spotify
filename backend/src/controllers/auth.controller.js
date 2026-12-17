@@ -1,7 +1,7 @@
-import { User } from "../models/user.model.js"
 import argon from "argon2"
-import jwt from "jsonwebtoken"
 import dotenv from "dotenv"
+import jwt from "jsonwebtoken"
+import { User } from "../models/user.model.js"
 import { ms } from "../utils/ms.util.js"
 
 dotenv.config()
@@ -20,6 +20,7 @@ export const register = async (req, res) => {
 			fullName: `${firstName} ${lastName}`,
 			email,
 			password: await argon.hash(password),
+			providers: [],
 		})
 
 		const { accessToken } = auth(res, user._id)
@@ -45,6 +46,13 @@ export const login = async (req, res) => {
 			return res.status(404).json({ success: false, message: "User not found" })
 		}
 
+		if (!user.password) {
+			return res.status(400).json({
+				success: false,
+				message: "This account does not have a password",
+			})
+		}
+
 		const isPasswordValid = await argon.verify(user.password, password)
 
 		if (!isPasswordValid) {
@@ -61,7 +69,12 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
 	try {
-		setCookies(res, "refreshToken", new Date(0))
+		res.clearCookie("refreshToken", {
+			httpOnly: true,
+			domain: process.env.COOKIE_DOMAIN,
+			secure: process.env.NODE_ENV === "production",
+			sameSite: "lax",
+		})
 
 		res.status(200).json({ success: true, message: "User logged out successfully" })
 	} catch (error) {
@@ -126,4 +139,101 @@ function setCookies(res, value, expires) {
 		secure: process.env.NODE_ENV === "production",
 		sameSite: "lax",
 	})
+}
+
+export const googleAuthCallback = async (req, res) => {
+	try {
+		const profile = req.user
+		const googleId = profile.id
+		const email = profile.emails?.[0]?.value?.toLowerCase().trim()
+		const emailVerified = profile._json?.email_verified === true
+
+		if (!email || !emailVerified) {
+			return res.redirect(`${process.env.CLIENT_URL}/login?error=google_email_not_verified`)
+		}
+
+		let user = await User.findOne({
+			providers: {
+				$elemMatch: {
+					name: "google",
+					providerId: googleId,
+				},
+			},
+		})
+
+		if (!user) {
+			user = await User.findOne({ email })
+
+			if (user) {
+				user.providers.push({ name: "google", providerId: googleId })
+				await user.save()
+			} else {
+				user = await User.create({
+					fullName: profile.displayName || email.split("@")[0],
+					email,
+					imageUrl: profile.photos?.[0]?.value || null,
+					password: null,
+					providers: [{ name: "google", providerId: googleId }],
+				})
+			}
+		}
+
+		auth(res, user._id)
+
+		return res.redirect(`${process.env.CLIENT_URL}/auth/callback`)
+	} catch (error) {
+		console.error("Error in [AUTH] google callback:", error)
+
+		return res.redirect(`${process.env.CLIENT_URL}/login?error=google_auth_failed`)
+	}
+}
+
+export const gitHubAuthCallback = async (req, res) => {
+	try {
+		const profile = req.user
+
+		const githubId = profile.id
+
+		const githubEmail = profile.emails?.find((email) => email.primary && email.verified)
+
+		const email = githubEmail?.email?.toLowerCase().trim()
+
+		if (!email) {
+			return res.redirect(`${process.env.CLIENT_URL}/login?error=github_email_not_verified`)
+		}
+
+		let user = await User.findOne({
+			providers: {
+				$elemMatch: {
+					name: "github",
+					providerId: githubId,
+				},
+			},
+		})
+
+		if (!user) {
+			user = await User.findOne({ email })
+
+			if (user) {
+				user.providers.push({ name: "github", providerId: githubId })
+
+				await user.save()
+			} else {
+				user = await User.create({
+					fullName: profile.displayName || profile.username || email.split("@")[0],
+					email,
+					imageUrl: profile.photos?.[0]?.value || null,
+					password: null,
+					providers: [{ name: "github", providerId: githubId }],
+				})
+			}
+		}
+
+		auth(res, user._id)
+
+		return res.redirect(`${process.env.CLIENT_URL}/auth/callback`)
+	} catch (error) {
+		console.error("Error in [AUTH] GitHub callback:", error)
+		return res.redirect(`${process.env.CLIENT_URL}/login?error=github_auth_failed`)
+	}
 }

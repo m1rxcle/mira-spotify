@@ -1,5 +1,9 @@
+import dotenv from "dotenv"
+
 import { Router } from "express"
-import { login, logout, refresh, register } from "../controllers/auth.controller.js"
+import passport from "../config/passport.js"
+import { gitHubAuthCallback, googleAuthCallback, login, logout, refresh, register } from "../controllers/auth.controller.js"
+dotenv.config()
 
 const router = Router()
 
@@ -7,5 +11,37 @@ router.post("/register", register)
 router.post("/login", login)
 router.get("/refresh", refresh)
 router.get("/logout", logout)
+
+router.get(
+	"/google",
+	passport.authenticate("google", {
+		scope: ["profile", "email"],
+	}),
+)
+
+router.get(
+	"/google/callback",
+	passport.authenticate("google", {
+		session: false,
+		failureRedirect: `${process.env.CLIENT_URL}/login`,
+	}),
+	googleAuthCallback,
+)
+
+router.get(
+	"/github",
+	passport.authenticate("github", {
+		scope: ["user:email"],
+	}),
+)
+
+router.get(
+	"/github/callback",
+	passport.authenticate("github", {
+		session: false,
+		failureRedirect: `${process.env.CLIENT_URL}/login`,
+	}),
+	gitHubAuthCallback,
+)
 
 export default router

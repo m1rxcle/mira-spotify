@@ -9,9 +9,9 @@ import { motion } from 'framer-motion'
 import { LayoutDashboardIcon } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 
-import { HoverPopoverSideBar } from './hover-popover-side-bar'
 import { ProfileImage } from '../profile/profile-image'
 import SingInOAuthButtons from '../sign-in-buttons'
+import { HoverPopoverSideBar } from './hover-popover-side-bar'
 
 import ChangeSizeSideBar from '@/shared/lib/change-size-sidebar'
 import { cn } from '@/shared/lib/utils'
@@ -138,7 +138,11 @@ const SideBar = () => {
 				</div>
 
 				<div className="flex flex-col">
-					{user ? <ProfileImage size={50} imageUrl={user?.imageUrl} /> : <SingInOAuthButtons />}
+					{user ? (
+						<ProfileImage imageSize={collapsed ? 40 : 70} size={50} imageUrl={user?.imageUrl} />
+					) : (
+						<SingInOAuthButtons />
+					)}
 				</div>
 			</aside>
 
