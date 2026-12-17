@@ -3,7 +3,7 @@ import axios from 'axios'
 import { useAuthStore } from '../store/use-auth-store'
 
 export const axiosInstance = axios.create({
-	baseURL: 'http://localhost:5000/api',
+	baseURL: `${import.meta.env.MODE === 'production' ? import.meta.env.VITE_SERVER_URL : import.meta.env.VITE_DEV_SERVER_URL}`,
 	withCredentials: true,
 })
 
