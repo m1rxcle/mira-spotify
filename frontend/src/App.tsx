@@ -36,6 +36,7 @@ function App() {
 
 	return (
 		<Routes location={location}>
+			<Route path="/auth/callback" element={null} />
 			<Route element={<AuthLayout />}>
 				<Route path="/auth/login" element={<LoginPage />} />
 				<Route path="/auth/register" element={<RegisterPage />} />
