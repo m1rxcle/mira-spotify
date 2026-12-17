@@ -8,7 +8,9 @@ passport.use(
 		{
 			clientID: process.env.GOOGLE_CLIENT_ID,
 			clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-			callbackURL: "http://localhost:5000/api/auth/google/callback",
+			callbackURL:
+				process.env.NODE_ENV === "production" ? `${process.env.OAUTH_CALLBACK}/google/callback` : `${process.env.OAUTH_DEV_CALLBACK}/google/callback`,
+
 			scope: ["profile", "email"],
 		},
 
@@ -28,7 +30,8 @@ passport.use(
 		{
 			clientID: process.env.GITHUB_CLIENT_ID,
 			clientSecret: process.env.GITHUB_CLIENT_SECRET,
-			callbackURL: "http://localhost:5000/api/auth/github/callback",
+			callbackURL:
+				process.env.NODE_ENV === "production" ? `${process.env.OAUTH_CALLBACK}/github/callback` : `${process.env.OAUTH_DEV_CALLBACK}/github/callback`,
 		},
 		async (accessToken, refreshToken, profile, done) => {
 			try {
