@@ -36,6 +36,18 @@ app.use(
 
 app.use(express.json()) // to parse req.body as JSON
 /* app.use(clerkMiddleware()) // this will add req.auth to check authentication */
+
+app.use(async (req, res, next) => {
+	try {
+		await connectDB()
+		next()
+	} catch (error) {
+		res.status(503).json({
+			message: "Database connection failed",
+		})
+	}
+})
+
 app.use(
 	fileUpload({
 		useTempFiles: true,
