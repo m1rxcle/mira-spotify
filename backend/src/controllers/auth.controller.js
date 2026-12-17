@@ -6,6 +6,8 @@ import { ms } from "../utils/ms.util.js"
 
 dotenv.config()
 
+const isProduction = process.env.VERCEL_ENV === "production"
+
 export const register = async (req, res) => {
 	try {
 		const { firstName, lastName, email, password } = req.body
@@ -68,19 +70,17 @@ export const login = async (req, res) => {
 }
 
 export const logout = async (req, res) => {
-	try {
-		res.clearCookie("refreshToken", {
-			httpOnly: true,
-			domain: process.env.NODE_ENV === "production" ? process.env.COOKIE_DOMAIN : process.env.COOKIE_DEV_DOMAIN,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-		})
+	res.clearCookie("refreshToken", {
+		httpOnly: true,
+		secure: isProduction,
+		sameSite: isProduction ? "none" : "lax",
+		path: "/",
+	})
 
-		res.status(200).json({ success: true, message: "User logged out successfully" })
-	} catch (error) {
-		console.log("Error in [AUTH] logout ", error)
-		res.status(500).json({ success: false, message: "Internal Server Error" })
-	}
+	res.status(200).json({
+		success: true,
+		message: "User logged out successfully",
+	})
 }
 
 export const refresh = async (req, res) => {
@@ -135,8 +135,9 @@ function setCookies(res, value, expires) {
 	res.cookie("refreshToken", value, {
 		httpOnly: true,
 		expires,
-		secure: process.env.NODE_ENV === "production",
-		sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+		secure: isProduction,
+		sameSite: isProduction ? "none" : "lax",
+		path: "/",
 	})
 }
 
