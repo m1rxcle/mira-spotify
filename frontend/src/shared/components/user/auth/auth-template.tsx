@@ -81,10 +81,7 @@ export const AuthTemplateComponent: React.FC<Props> = ({ isLogin, firstName, las
 			<div className="hidden lg:block">
 				{!isLogin && (
 					<div className="flex flex-col   items-center">
-						<div className="mb-5">
-							{/* <ProfileImage size={100} /> */}
-							<Mascot />
-						</div>
+						<Mascot />
 						<NamePreview firstName={firstName} lastName={lastName} />
 						<EmailPreview email={email} />
 					</div>

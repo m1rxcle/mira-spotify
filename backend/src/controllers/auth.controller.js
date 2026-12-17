@@ -71,7 +71,7 @@ export const logout = async (req, res) => {
 	try {
 		res.clearCookie("refreshToken", {
 			httpOnly: true,
-			domain: process.env.COOKIE_DOMAIN,
+			domain: process.env.NODE_ENV === "production" ? process.env.COOKIE_DOMAIN : process.env.COOKIE_DEV_DOMAIN,
 			secure: process.env.NODE_ENV === "production",
 			sameSite: "lax",
 		})

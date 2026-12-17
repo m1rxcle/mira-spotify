@@ -23,7 +23,7 @@ router.get(
 	"/google/callback",
 	passport.authenticate("google", {
 		session: false,
-		failureRedirect: `${process.env.CLIENT_URL}/login`,
+		failureRedirect: process.env.NODE_ENV === "production" ? `${process.env.CLIENT_URL}/login` : `${process.env.CLIENT_DEV_URL}/login`,
 	}),
 	googleAuthCallback,
 )
@@ -39,7 +39,7 @@ router.get(
 	"/github/callback",
 	passport.authenticate("github", {
 		session: false,
-		failureRedirect: `${process.env.CLIENT_URL}/login`,
+		failureRedirect: process.env.NODE_ENV === "production" ? `${process.env.CLIENT_URL}/login` : `${process.env.CLIENT_DEV_URL}/login`,
 	}),
 	gitHubAuthCallback,
 )

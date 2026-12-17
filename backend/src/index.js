@@ -27,7 +27,7 @@ app.use(passport.initialize())
 
 app.use(
 	cors({
-		origin: "http://localhost:3000",
+		origin: process.env.NODE_ENV === "production" ? process.env.CLIENT_URL : process.env.CLIENT_DEV_URL,
 		credentials: true,
 	}),
 )

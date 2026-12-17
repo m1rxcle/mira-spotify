@@ -1,6 +1,7 @@
 .mascot {
 	position: relative;
 	width: 200px;
+	height: 200px;
 	aspect-ratio: 1;
 	margin: 0 auto;
 }
