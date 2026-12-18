@@ -1,6 +1,8 @@
+import { Loader2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useMascotStore } from '@/shared/store/use-mascot-store'
+
 import './mascot.css'
 
 type LookPosition = {
@@ -20,6 +22,8 @@ const mouth3 = '/maskot/mouth3.svg'
 const mouth4 = '/maskot/mouth4.svg'
 
 export default function Mascot() {
+	const [isLoaded, setIsLoaded] = useState(false)
+
 	const { isInputFocused, isPasswordInputFocused } = useMascotStore()
 
 	const mascotRef = useRef<HTMLDivElement>(null)
@@ -28,6 +32,55 @@ export default function Mascot() {
 		x: 0,
 		y: 0,
 	})
+
+	const maskotAssets = [
+		'/maskot/Head.png',
+
+		'/maskot/left_eye.svg',
+		'/maskot/left_eye_pupil.svg',
+
+		'/maskot/right_eye.svg',
+		'/maskot/right_eye_pupil.svg',
+
+		'/maskot/mouth2.svg',
+		'/maskot/mouth3.svg',
+		'/maskot/mouth4.svg',
+	]
+
+	useEffect(() => {
+		let cancelled = false
+
+		const preloadAssets = async () => {
+			try {
+				await Promise.all(
+					maskotAssets.map(
+						(src) =>
+							new Promise<void>((resolve, reject) => {
+								const img = new Image()
+
+								img.onload = () => resolve()
+								img.onerror = () => {
+									reject(new Error(`Failed to load ${src}`))
+									cancelled = true
+								}
+
+								img.src = src
+							})
+					)
+				)
+
+				if (!cancelled) setIsLoaded(true)
+			} catch (error) {
+				console.error('Failed to preload maskot assets: ', error)
+			}
+		}
+
+		preloadAssets()
+
+		return () => {
+			cancelled = true
+		}
+	}, [])
 
 	useEffect(() => {
 		const handleMouseMove = (event: MouseEvent) => {
@@ -53,6 +106,14 @@ export default function Mascot() {
 			window.removeEventListener('mousemove', handleMouseMove)
 		}
 	}, [])
+
+	if (!isLoaded) {
+		return (
+			<div className="maskot">
+				<Loader2 className="animate-spin h-4 w-4" />
+			</div>
+		)
+	}
 
 	return (
 		<div className="mascot" ref={mascotRef}>

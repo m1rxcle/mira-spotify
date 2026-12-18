@@ -34,6 +34,9 @@ export const RegisterSchema = z
 			.min(6, {
 				error: 'Password must be at least 6 characters',
 			}),
+		personalDataConsent: z
+			.boolean()
+			.refine((value) => value, { error: `You must agree to continue` }),
 	})
 	.refine((data) => data.password === data.repeatPassword, {
 		error: 'Passwords do not match',

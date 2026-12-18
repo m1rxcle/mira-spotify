@@ -33,7 +33,7 @@ export interface Stats {
 	totalArtists: number
 }
 
-export type RegisterDTO = Omit<RegisterSchemaType, 'repeatPassword'>
+export type RegisterDTO = Omit<RegisterSchemaType, 'repeatPassword' | 'personalDataConsent'>
 
 export type LoginDTO = LoginSchemaType
 

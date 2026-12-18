@@ -28,7 +28,7 @@ export const StatsPage = () => {
 	}
 
 	return (
-		<div className="flex flex-col justify-between h-full gap-10 px-6 py-6">
+		<div className="flex flex-col justify-between h-full gap-10 px-2 md:px-6 py-6">
 			<div>
 				<h1 className="text-center text-2xl font-bold text-gray-300">
 					Welcome back, {user?.fullName}
@@ -36,7 +36,7 @@ export const StatsPage = () => {
 			</div>
 			<div>
 				<h2 className="text-gray-500 mb-5">Overview</h2>
-				<div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+				<div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 mb-10">
 					<CardsForStats stats={stats} />
 				</div>
 				<DonutStats selected={selected} setSelected={setSelected} stats={stats} />

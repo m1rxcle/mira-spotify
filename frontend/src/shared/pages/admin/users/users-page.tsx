@@ -17,7 +17,7 @@ export const UsersPage = () => {
 	}, [getAllUsers])
 
 	return (
-		<section className="flex flex-col gap-10 md:px-6 py-6">
+		<section className="flex flex-col gap-10 md:px-6 px-2 py-6">
 			<h1 className="text-center text-2xl font-bold text-gray-300">All users in your app</h1>
 			<TableForUsers users={allUsers} isLoadingGetAllUsers={isLoadingGetAllUsers} />
 		</section>

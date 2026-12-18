@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 
+import { Checkbox } from '../../ui/checkbox'
 import { ShowPasswordButton } from './show-password-button'
 
 import { AnimationLoginOrRegisterButton } from '@/shared/animations/animation-login-or-register-button'
@@ -47,8 +48,6 @@ export const RegisterForm: React.FC<Props> = ({
 
 		document.addEventListener('mousedown', handleClickAway)
 
-		console.log('Click away')
-
 		return () => {
 			document.removeEventListener('mousedown', handleClickAway)
 		}
@@ -66,6 +65,7 @@ export const RegisterForm: React.FC<Props> = ({
 			email: '',
 			password: '',
 			repeatPassword: '',
+			personalDataConsent: false,
 		},
 	})
 
@@ -81,20 +81,24 @@ export const RegisterForm: React.FC<Props> = ({
 	}
 	return (
 		<Form {...form}>
-			<form ref={inputRef} className="grid gap-2 space-y-2" onSubmit={form.handleSubmit(onSubmit)}>
+			<form
+				ref={inputRef}
+				className="grid gap-2 space-y-0 md:space-y-2"
+				onSubmit={form.handleSubmit(onSubmit)}
+			>
 				<FormField
 					control={form.control}
 					name="firstName"
 					render={({ field }) => {
 						return (
 							<FormItem>
-								<FormLabel htmlFor="firstName" className="text-xl">
+								<FormLabel htmlFor="firstName" className="text-base md:text-xl">
 									First Name
 								</FormLabel>
 								<FormControl>
 									<Input
 										disabled={isLoadingRegister}
-										className="font-medium md:text-xl"
+										className="font-medium text-sm md:text-xl"
 										id="firstName"
 										type="text"
 										placeholder="Alan"
@@ -109,7 +113,7 @@ export const RegisterForm: React.FC<Props> = ({
 										}}
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage className="text-xs" />
 							</FormItem>
 						)
 					}}
@@ -119,13 +123,13 @@ export const RegisterForm: React.FC<Props> = ({
 					name="lastName"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel htmlFor="lastName" className="text-xl">
+							<FormLabel htmlFor="lastName" className="text-base md:text-xl">
 								Last Name
 							</FormLabel>
 							<FormControl>
 								<Input
 									disabled={isLoadingRegister}
-									className="font-medium md:text-xl"
+									className="font-medium text-sm md:text-xl"
 									id="lastName"
 									type="text"
 									placeholder="Turing"
@@ -140,7 +144,7 @@ export const RegisterForm: React.FC<Props> = ({
 									}}
 								/>
 							</FormControl>
-							<FormMessage />
+							<FormMessage className="text-xs" />
 						</FormItem>
 					)}
 				/>
@@ -149,13 +153,13 @@ export const RegisterForm: React.FC<Props> = ({
 					name="email"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel htmlFor="name" className="text-xl">
+							<FormLabel htmlFor="name" className="text-base md:text-xl">
 								Email
 							</FormLabel>
 							<FormControl>
 								<Input
 									disabled={isLoadingRegister}
-									className="font-medium md:text-xl"
+									className="font-medium text-sm md:text-xl"
 									id="name"
 									type="text"
 									placeholder="alan@turing.com"
@@ -170,7 +174,7 @@ export const RegisterForm: React.FC<Props> = ({
 									}}
 								/>
 							</FormControl>
-							<FormMessage />
+							<FormMessage className="text-xs" />
 						</FormItem>
 					)}
 				/>
@@ -179,14 +183,14 @@ export const RegisterForm: React.FC<Props> = ({
 					name="password"
 					render={({ field }) => (
 						<FormItem className="relative">
-							<FormLabel htmlFor="password" className="text-xl">
+							<FormLabel htmlFor="password" className="text-base md:text-xl">
 								Password
 							</FormLabel>
 							<FormControl>
 								<div className="relative flex items-center">
 									<Input
 										disabled={isLoadingRegister}
-										className="font-medium md:text-xl "
+										className="font-medium text-sm md:text-xl"
 										id="password"
 										type={showPassword ? 'text' : 'password'}
 										placeholder="***********"
@@ -200,7 +204,7 @@ export const RegisterForm: React.FC<Props> = ({
 								</div>
 							</FormControl>
 
-							<FormMessage />
+							<FormMessage className="text-xs" />
 						</FormItem>
 					)}
 				/>
@@ -210,14 +214,14 @@ export const RegisterForm: React.FC<Props> = ({
 					name="repeatPassword"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel htmlFor="repeatPassword" className="text-xl">
+							<FormLabel htmlFor="repeatPassword" className="text-base md:text-xl">
 								Repeat Password
 							</FormLabel>
 							<FormControl>
 								<div className="relative flex items-center">
 									<Input
 										disabled={isLoadingRegister}
-										className="font-medium md:text-xl"
+										className="font-medium text-sm md:text-xl"
 										id="repeatPassword"
 										type={showRepeatPassword ? 'text' : 'password'}
 										placeholder="***********"
@@ -230,6 +234,28 @@ export const RegisterForm: React.FC<Props> = ({
 									/>
 								</div>
 							</FormControl>
+							<FormMessage className="text-xs" />
+						</FormItem>
+					)}
+				/>
+
+				<FormField
+					control={form.control}
+					name="personalDataConsent"
+					render={({ field }) => (
+						<FormItem>
+							<FormControl>
+								<div className="flex gap-2 items-center">
+									<Checkbox
+										checked={field.value}
+										onCheckedChange={field.onChange}
+										id="personalDataConsent"
+										disabled={isLoadingRegister}
+									/>
+									<p className="text-sm opacity-90">Consent to the processing of personal data</p>
+								</div>
+							</FormControl>
+
 							<FormMessage />
 						</FormItem>
 					)}

@@ -52,20 +52,20 @@ export const LoginForm = () => {
 					name="email"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel htmlFor="email" className="text-xl">
+							<FormLabel htmlFor="email" className="text-base md:text-xl">
 								Email
 							</FormLabel>
 							<FormControl>
 								<Input
 									disabled={isLoadingLogin}
-									className="h-12 font-medium md:text-xl"
+									className="h-12 font-medium text-sm md:text-xl"
 									id="email"
 									type="text"
 									placeholder="alan@turing.com"
 									{...field}
 								/>
 							</FormControl>
-							<FormMessage />
+							<FormMessage className="text-xs" />
 						</FormItem>
 					)}
 				/>
@@ -74,14 +74,14 @@ export const LoginForm = () => {
 					name="password"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel htmlFor="password" className="text-xl">
+							<FormLabel htmlFor="password" className="text-base md:text-xl">
 								Password
 							</FormLabel>
 							<FormControl>
 								<div className="relative flex items-center">
 									<Input
 										disabled={isLoadingLogin}
-										className="font-medium md:text-xl h-12"
+										className="font-medium text-sm md:text-xl h-12"
 										id="password"
 										type={showPassword ? 'text' : 'password'}
 										placeholder="***********"
@@ -93,7 +93,7 @@ export const LoginForm = () => {
 									/>
 								</div>
 							</FormControl>
-							<FormMessage />
+							<FormMessage className="text-xs" />
 						</FormItem>
 					)}
 				/>

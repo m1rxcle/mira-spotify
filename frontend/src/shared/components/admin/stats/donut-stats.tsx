@@ -1,14 +1,11 @@
 import React from 'react'
 import { PieChart } from 'react-minimal-pie-chart'
 
+import type { Stats } from '@/types'
+
 interface Props {
 	selected: number | undefined
-	stats: {
-		totalSongs: number
-		totalAlbums: number
-		totalArtists: number
-		totalUsers: number
-	}
+	stats: Stats
 	setSelected: React.Dispatch<React.SetStateAction<number | undefined>>
 }
 

@@ -17,13 +17,15 @@ export const CardForFeaturesSection: React.FC<Props> = ({ hasPreview, featuredSo
 					<img src="/features-heart.png" className="w-15 h-15 rounded-lg object-cover" />
 					<div>
 						<div className="flex items-center justify-start group">
-							<h1 className="text-lg font-bold line-clamp-1">Featured Song&apos;s</h1>
+							<h1 className="text-sm md:text-lg font-bold line-clamp-1">Featured Song&apos;s</h1>
 							<ChevronRight
 								size={24}
 								className="text-gray-400 translate-y-0.4 hidden lg:inline group-hover:translate-x-2 transition-all ease-in duration-200"
 							/>
 						</div>
-						<p className="text-md text-gray-400 leading-4">{featuredSongs.length} song&apos;s</p>
+						<p className="text-xs md:text-md text-gray-400 leading-4">
+							{featuredSongs.length} song&apos;s
+						</p>
 					</div>
 				</div>
 				{hasPreview && (

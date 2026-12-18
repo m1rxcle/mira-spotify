@@ -62,8 +62,8 @@ export const SongTemplate: React.FC<Props> = ({
 						isCurrentSong={isCurrentSong}
 					/>
 					<div className="flex flex-col items-start justify-start">
-						<h3 className="text-base font-semibold">{song.title}</h3>
-						<p className="text-gray-400">{song.artist}</p>
+						<h3 className="text-sm md:text-base font-semibold">{song.title}</h3>
+						<p className="text-sm md:text-base text-gray-400">{song.artist}</p>
 					</div>
 				</div>
 

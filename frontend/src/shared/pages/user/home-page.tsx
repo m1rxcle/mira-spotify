@@ -62,7 +62,7 @@ const HomePage = () => {
 	}, [setFetchTrendingSongs, setFetchAlbums, setFetchMadeForYouSongs])
 
 	return (
-		<section className="min-h-screen w-full px-6">
+		<section className="min-h-screen w-full px-2 md:px-6">
 			<div className="h-[70vh] relative flex justify-start items-center gap-20">
 				<div className="flex flex-col items-center justify-between  mx-auto text-center ">
 					<div
@@ -81,11 +81,11 @@ const HomePage = () => {
 			</div>
 			<div className="flex flex-col gap-10 mb-20">
 				<FeaturesSongsAndHistorySection />
-				<h2 className="text-4xl font-bold ">New Albums</h2>
+				<h2 className="text-xl md:text-4xl font-bold ">New Albums</h2>
 				<AlbumsSection albums={albums} isLoading={isLoadingAlbums} />
-				<h2 className="text-4xl font-bold ">Trends</h2>
+				<h2 className="text-xl md:text-4xl font-bold ">Trends</h2>
 				<TrendingSongsSection trendingSongs={trendingSongs} isLoading={isLoadingTrendingSongs} />
-				<h2 className="text-4xl font-bold ">Made For you</h2>
+				<h2 className="text-xl md:text-4xl font-bold ">Made For you</h2>
 				<MadeForYouSongsSection madeForYouSongs={madeForYouSongs} isLoading={isLoadingMadeForYou} />
 			</div>
 			<Footer />

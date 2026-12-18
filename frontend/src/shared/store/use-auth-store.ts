@@ -1,8 +1,8 @@
 import axios from 'axios'
 import { create } from 'zustand'
 
-import { useUserStore } from './use-user-store'
 import { axiosInstance } from '../lib/axios'
+import { useUserStore } from './use-user-store'
 
 import type { LoginDTO, RegisterDTO } from '@/types'
 

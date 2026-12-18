@@ -20,7 +20,7 @@ export const CardForHistorySection: React.FC<Props> = ({ hasPreview, history }) 
 					</div>
 					<div>
 						<div className="flex items-center justify-start group">
-							<h1 className="text-lg font-bold line-clamp-1">History Song&apos;s</h1>
+							<h1 className="text-sm md:text-lg font-bold line-clamp-1">History Song&apos;s</h1>
 							<ChevronRight
 								size={24}
 								className="text-gray-400 translate-y-0.4 hidden lg:inline group-hover:translate-x-2 transition-all ease-in duration-200"
@@ -30,7 +30,11 @@ export const CardForHistorySection: React.FC<Props> = ({ hasPreview, history }) 
 							<p className="text-md text-gray-400 leading-4 line-clamp-1">
 								{history.map((song, index) => {
 									if (index > 2) return
-									return <span key={song._id}>{index === 2 ? song.title : song.title + ','}</span>
+									return (
+										<span className="text-xs md:text-md" key={song._id}>
+											{index === 2 ? song.title : song.title + ','}
+										</span>
+									)
 								})}
 							</p>
 						</div>

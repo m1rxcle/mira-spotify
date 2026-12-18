@@ -1,11 +1,11 @@
 const footerLinkClass =
-	'cursor-pointer transition-all duration-300 ease-in-out hover:bg-linear-to-r hover:from-emerald-400 hover:via-green-600 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent'
+	'text-sm md:text-base cursor-pointer transition-all duration-300 ease-in-out hover:bg-linear-to-r hover:from-emerald-400 hover:via-green-600 hover:to-emerald-400 hover:bg-clip-text hover:text-transparent'
 
 export const Footer = () => {
 	return (
 		<footer className="flex flex-col items-start justify-between gap-6 md:flex-row">
 			<div className="flex flex-col gap-2">
-				<ul className="flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-x-6 md:gap-y-3">
+				<ul className="flex flex-col gap-1 md:gap-3 md:flex-row md:flex-wrap md:gap-x-6 md:gap-y-3">
 					<li>
 						<span className={footerLinkClass}>For Rights Holders</span>
 					</li>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
-import InteractiveButtonsOnAlbum from './interactive-buttons-on-album'
 import AlbumsSkeleton from '../../skeletons/albums-skeleton'
+import InteractiveButtonsOnAlbum from './interactive-buttons-on-album'
 
 import { useFeaturedAlbums, useToggleFeaturedAlbums } from '@/shared/store/use-user-store'
 import type { Album } from '@/types'
@@ -32,8 +32,8 @@ const AlbumsSection = ({ albums, isLoading }: { albums: Album[]; isLoading: bool
 							className="w-full h-60 lg:h-60 rounded-md object-cover hover:opacity-50 transition-opacity ease-in-out duration-300 "
 						/>
 						<div className="flex flex-col items-start justify-start ">
-							<h3 className="text-base font-semibold">{album.title}</h3>
-							<p className="text-gray-400 ">{album.artist}</p>
+							<h3 className="text-sm md:text-base font-semibold">{album.title}</h3>
+							<p className="text-xs md:text-sm text-gray-400 ">{album.artist}</p>
 						</div>
 						<div className="opacity-0 group-hover:opacity-100 transition-opacity ease-in-out duration-300">
 							<InteractiveButtonsOnAlbum

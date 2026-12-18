@@ -3,7 +3,7 @@ import { LoginForm } from '@/shared/components/user/auth/login-form'
 
 export const LoginPage = () => {
 	return (
-		<div className="relative flex justify-center items-center h-screen overflow-y-hidden">
+		<div className="relative flex justify-center items-center h-screen overflow-hidden">
 			<div className="absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-indigo-600/20 blur-[120px]" />
 			<div className="absolute -bottom-40 right-1/4 h-96 w-96 rounded-full bg-purple-600/20 blur-[120px]" />
 

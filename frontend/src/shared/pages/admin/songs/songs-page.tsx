@@ -18,7 +18,7 @@ export const SongsPage = () => {
 	}, [getAllSongs, localSearch])
 
 	return (
-		<div className="flex flex-col gap-10 md:px-6 py-6">
+		<div className="flex flex-col gap-10 px-2 md:px-6 py-6">
 			<h1 className="text-center text-2xl font-bold text-gray-300">All songs in your app</h1>
 			<div>
 				<SearchAndCreateSongs localSearch={localSearch} setLocalSearch={setLocalSearch} />

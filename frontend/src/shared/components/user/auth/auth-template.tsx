@@ -21,14 +21,14 @@ export const AuthTemplateComponent: React.FC<Props> = ({ isLogin, firstName, las
 	return (
 		<div className={cn(`${isLogin && 'justify-start h-full'}`, 'flex flex-col ')}>
 			<div>
-				<h1 className="text-center mb-5 lg:mb-0 text-5xl lg:text-5xl font-semibold ">
-					Welcome {isLogin && <span>back </span>}
-					to <br className="md:hidden" />
+				<h1 className="text-center mb-2 lg:mb-0 text-2xl md:text-5xl lg:text-5xl font-semibold ">
+					Welcome {isLogin && <span>back </span>} to
 					<span className=" leading-[1.3] animate-gradient bg-size-[300%_300%] bg-radial  from-emerald-400 via-green-400 to-yellow-700 bg-clip-text text-transparent drop-shadow-[0_0_20px_#008000] font-bold">
+						{' '}
 						React Spotify
 					</span>
 				</h1>
-				<h3 className=" text-md lg:text-xl font-semibold mb-1 lg:mb-4 text-center ">
+				<h3 className="text-base lg:text-xl font-semibold mb-1 lg:mb-4 text-center ">
 					{isLogin ? (
 						<span>Continue listen your favorite music after logging in your account.</span>
 					) : (
@@ -36,12 +36,12 @@ export const AuthTemplateComponent: React.FC<Props> = ({ isLogin, firstName, las
 					)}
 				</h3>
 
-				<p className="text-gray-400 text-center">
+				<p className="text-gray-400 text-center text-sm md:text-md">
 					{isLogin ? (
 						<>
 							<span>If you don&apos;t have an account, you can </span>
-							<Link className="text-md" to={'/auth/register'}>
-								<span className="leading-[1.3] animate-gradient bg-size-[300%_300%] bg-radial  from-emerald-400 via-green-400 to-yellow-700 bg-clip-text text-transparent drop-shadow-[0_0_20px_#008000] font-bold">
+							<Link to={'/auth/register'}>
+								<span className="text-base leading-[1.3] animate-gradient bg-size-[300%_300%] bg-radial  from-emerald-400 via-green-400 to-yellow-700 bg-clip-text text-transparent drop-shadow-[0_0_20px_#008000] font-bold">
 									register
 								</span>
 							</Link>
@@ -50,7 +50,7 @@ export const AuthTemplateComponent: React.FC<Props> = ({ isLogin, firstName, las
 						<>
 							<span>If you already have an account, you can </span>
 							<Link className="text-md " to={'/auth/login'}>
-								<span className="leading-[1.3] animate-gradient bg-size-[300%_300%] bg-radial  from-emerald-400 via-green-400 to-yellow-700 bg-clip-text text-transparent drop-shadow-[0_0_20px_#008000] font-bold">
+								<span className="text-base leading-[1.3] animate-gradient bg-size-[300%_300%] bg-radial  from-emerald-400 via-green-400 to-yellow-700 bg-clip-text text-transparent drop-shadow-[0_0_20px_#008000] font-bold">
 									login
 								</span>
 							</Link>

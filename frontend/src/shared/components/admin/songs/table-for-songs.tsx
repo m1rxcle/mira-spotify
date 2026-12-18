@@ -49,7 +49,7 @@ export const TableForSongs: React.FC<Props> = ({ allSongs, isLoading, className 
 	return (
 		<div className={className}>
 			<Card>
-				<CardContent>
+				<CardContent className="">
 					{isLoading ? (
 						<div className="p-4">
 							<Loader2 className="animate-spin w-10 h-10 text-center mx-auto" />
