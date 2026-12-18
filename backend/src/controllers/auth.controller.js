@@ -87,7 +87,7 @@ export const refresh = async (req, res) => {
 	const refreshToken = req.cookies["refreshToken"]
 
 	if (!refreshToken) {
-		return res.status(404).json({ message: "Refresh token not found" })
+		return res.status(401).json({ message: "Refresh token not found" })
 	}
 
 	const payload = jwt.verify(refreshToken, process.env.JWT_SECRET)

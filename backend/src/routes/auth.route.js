@@ -44,11 +44,4 @@ router.get(
 	gitHubAuthCallback,
 )
 
-router.get("/health", (req, res) => {
-	res.status(200).json({
-		success: true,
-		message: "Auth router is working",
-	})
-})
-
 export default router

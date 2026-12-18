@@ -12,6 +12,7 @@ type AuthStore = {
 	message: string
 	isLoadingRegister: boolean
 	isLoadingLogin: boolean
+	isInitializing: boolean
 	setRegisterValues: (values: RegisterDTO) => Promise<{ success: boolean; message: string }>
 	setLoginValues: (values: LoginDTO) => Promise<{ success: boolean; message: string }>
 	refreshAccessToken: () => Promise<boolean>
@@ -24,6 +25,8 @@ export const useAuthStore = create<AuthStore>()((set) => ({
 	message: '',
 	isLoadingRegister: false,
 	isLoadingLogin: false,
+
+	isInitializing: true,
 
 	setLoginValues: async (values: LoginDTO): Promise<{ success: boolean; message: string }> => {
 		set({ isLoadingLogin: true, message: '' })

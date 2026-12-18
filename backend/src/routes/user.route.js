@@ -12,6 +12,8 @@ import { protectRoute } from "../middleware/auth.middleware.js"
 
 const router = Router()
 
+router.use(protectRoute)
+
 router.get("/me", protectRoute, getMe)
 router.get("/features", protectRoute, getUsersFeatures)
 router.post("/features", protectRoute, toggleFeatureSong)

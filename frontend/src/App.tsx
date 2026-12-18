@@ -7,6 +7,7 @@ import { AuthLayout } from './layouts/auth-layout'
 import { UserLayout } from './layouts/user-layout'
 import { PageTransition } from './shared/animations/page-transition'
 import { GlobalNotFound } from './shared/components/not-found/global-not-found'
+import { ProtectedRoute } from './shared/components/user/auth/protect-routes'
 import { useInitUser } from './shared/hooks/use-init-user'
 import { CreateAlbumPage } from './shared/pages/admin/create-album/create-album-page'
 import { SongsPage } from './shared/pages/admin/songs/songs-page'
@@ -41,56 +42,58 @@ function App() {
 				<Route path="/auth/login" element={<LoginPage />} />
 				<Route path="/auth/register" element={<RegisterPage />} />
 			</Route>
-			<Route element={<UserLayout />}>
-				<Route path="*" element={<GlobalNotFound />} />
-				<Route
-					path="/"
-					element={
-						<PageTransition>
-							<HomePage />
-						</PageTransition>
-					}
-				/>
-				<Route
-					path="/album/:albumId"
-					element={
-						<PageTransition>
-							<AlbumPage />
-						</PageTransition>
-					}
-				/>
-				<Route
-					path="/search"
-					element={
-						<PageTransition>
-							<SearchPage />
-						</PageTransition>
-					}
-				/>
-				<Route
-					path="/library"
-					element={
-						<PageTransition>
-							<FeaturesPage />
-						</PageTransition>
-					}
-				/>
-				<Route
-					path="/history"
-					element={
-						<PageTransition>
-							<HistoryPage />
-						</PageTransition>
-					}
-				/>
-				<Route
-					path="/profile"
-					element={
-						<PageTransition>
-							<ProfilePage />
-						</PageTransition>
-					}
-				/>
+			<Route element={<ProtectedRoute />}>
+				<Route element={<UserLayout />}>
+					<Route path="*" element={<GlobalNotFound />} />
+					<Route
+						path="/"
+						element={
+							<PageTransition>
+								<HomePage />
+							</PageTransition>
+						}
+					/>
+					<Route
+						path="/album/:albumId"
+						element={
+							<PageTransition>
+								<AlbumPage />
+							</PageTransition>
+						}
+					/>
+					<Route
+						path="/search"
+						element={
+							<PageTransition>
+								<SearchPage />
+							</PageTransition>
+						}
+					/>
+					<Route
+						path="/library"
+						element={
+							<PageTransition>
+								<FeaturesPage />
+							</PageTransition>
+						}
+					/>
+					<Route
+						path="/history"
+						element={
+							<PageTransition>
+								<HistoryPage />
+							</PageTransition>
+						}
+					/>
+					<Route
+						path="/profile"
+						element={
+							<PageTransition>
+								<ProfilePage />
+							</PageTransition>
+						}
+					/>
+				</Route>
 			</Route>
 			<Route element={<AdminLayout />}>
 				<Route path="/admin/dashboard" element={<StatsPage />} />

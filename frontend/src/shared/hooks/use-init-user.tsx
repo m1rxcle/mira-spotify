@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 
 import { useAuthStore } from '../store/use-auth-store'
 import { useUserStore } from '../store/use-user-store'
@@ -11,15 +10,18 @@ import { useUserStore } from '../store/use-user-store'
  */
 
 export const useInitUser = () => {
-	const navigate = useNavigate()
-
 	useEffect(() => {
 		const fetchUser = async () => {
-			const success = await useAuthStore.getState().refreshAccessToken()
-			if (success) {
-				await useUserStore.getState().setFetchUser()
+			try {
+				const success = await useAuthStore.getState().refreshAccessToken()
+
+				if (success) {
+					await useUserStore.getState().setFetchUser()
+				}
+			} catch (error) {
+			} finally {
+				useAuthStore.setState({ isInitializing: false })
 			}
-			navigate('/auth/login', { replace: true })
 		}
 
 		fetchUser()
