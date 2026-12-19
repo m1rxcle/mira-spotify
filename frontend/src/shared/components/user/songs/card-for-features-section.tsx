@@ -23,7 +23,7 @@ export const CardForFeaturesSection: React.FC<Props> = ({ hasPreview, featuredSo
 								className="text-gray-400 translate-y-0.4 hidden lg:inline group-hover:translate-x-2 transition-all ease-in duration-200"
 							/>
 						</div>
-						<p className="text-xs md:text-md text-gray-400 leading-4">
+						<p className="text-xs md:text-base text-gray-400 leading-4">
 							{featuredSongs.length} song&apos;s
 						</p>
 					</div>

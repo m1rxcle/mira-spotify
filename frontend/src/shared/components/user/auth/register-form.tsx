@@ -260,7 +260,11 @@ export const RegisterForm: React.FC<Props> = ({
 						</FormItem>
 					)}
 				/>
-				<AnimationLoginOrRegisterButton disabled={isLoadingRegister} isLogin={false} />
+				<AnimationLoginOrRegisterButton
+					isLoading={isLoadingRegister}
+					disabled={isLoadingRegister}
+					isLogin={false}
+				/>
 			</form>
 		</Form>
 	)

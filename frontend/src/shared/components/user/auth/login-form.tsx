@@ -98,7 +98,11 @@ export const LoginForm = () => {
 					)}
 				/>
 
-				<AnimationLoginOrRegisterButton disabled={isLoadingLogin} isLogin={true} />
+				<AnimationLoginOrRegisterButton
+					isLoading={isLoadingLogin}
+					disabled={isLoadingLogin}
+					isLogin={true}
+				/>
 			</form>
 		</Form>
 	)
