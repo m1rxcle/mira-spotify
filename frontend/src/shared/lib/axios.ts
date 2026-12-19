@@ -79,39 +79,3 @@ axiosInstance.interceptors.response.use(
 		}
 	}
 )
-
-axiosInstance.interceptors.request.use((config) => {
-	const token = useAuthStore.getState().accessToken
-
-	console.log('🚀 API REQUEST', {
-		url: config.url,
-		method: config.method,
-		hasToken: Boolean(token),
-		tokenPreview: token ? `${token.slice(0, 15)}...` : null,
-	})
-
-	if (token) {
-		config.headers.Authorization = `Bearer ${token}`
-	}
-
-	return config
-})
-
-axiosInstance.interceptors.response.use(
-	(res) => {
-		console.log('✅ API RESPONSE', {
-			url: res.config.url,
-			status: res.status,
-		})
-
-		return res
-	},
-	async (err) => {
-		console.log('❌ API ERROR', {
-			url: err.config?.url,
-			status: err.response?.status,
-			message: err.response?.data?.message,
-			hasToken: Boolean(useAuthStore.getState().accessToken),
-		})
-	}
-)
