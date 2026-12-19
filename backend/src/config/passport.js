@@ -3,19 +3,9 @@ import passport from "passport"
 import { Strategy as GitHubStrategy } from "passport-github2"
 import { Strategy as GoogleStrategy } from "passport-google-oauth20"
 
-console.log("OAuth diagnostic:", {
-	nodeEnv: process.env.NODE_ENV,
-	vercelEnv: process.env.VERCEL_ENV,
-	oauthCallback: process.env.OAUTH_CALLBACK,
-	oauthDevCallback: process.env.OAUTH_DEV_CALLBACK,
-})
-
 const isProduction = process.env.VERCEL_ENV === "production"
 
 const oauthBaseURL = isProduction ? process.env.OAUTH_CALLBACK : process.env.OAUTH_DEV_CALLBACK
-
-console.log("OAuth environment:", process.env.VERCEL_ENV)
-console.log("OAuth base URL:", oauthBaseURL)
 
 passport.use(
 	new GoogleStrategy(

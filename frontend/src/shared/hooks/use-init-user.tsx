@@ -19,6 +19,7 @@ export const useInitUser = () => {
 					await useUserStore.getState().setFetchUser()
 				}
 			} catch (error) {
+				console.error('❌ INITIALIZATION ERROR', error)
 			} finally {
 				useAuthStore.setState({ isInitializing: false })
 			}

@@ -15,7 +15,6 @@ const PlayerToggleFeaturesMessageComponent = () => {
 	if (!currentSong) return null
 
 	useEffect(() => {
-		console.log('useEffect fired, message:', message)
 		if (!message) return
 
 		setShowMessage(true)

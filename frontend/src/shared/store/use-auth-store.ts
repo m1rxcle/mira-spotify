@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { create } from 'zustand'
 
-import { axiosInstance } from '../lib/axios'
+import { axiosInstance, refreshAxios } from '../lib/axios'
 import { useUserStore } from './use-user-store'
 
 import type { LoginDTO, RegisterDTO } from '@/types'
@@ -75,10 +75,10 @@ export const useAuthStore = create<AuthStore>()((set) => ({
 	},
 	refreshAccessToken: async () => {
 		try {
-			const { data } = await axiosInstance.get('/auth/refresh', { withCredentials: true })
-			console.log('Token just refreshed:', data.accessToken)
-			if (!data.accessToken) return false
-			set({ accessToken: data.accessToken })
+			const res = await refreshAxios.get('/auth/refresh')
+
+			set({ accessToken: res.data.accessToken, isLoggedIn: true })
+
 			return true
 		} catch (error) {
 			set({ accessToken: '' })
@@ -89,7 +89,6 @@ export const useAuthStore = create<AuthStore>()((set) => ({
 	logout: async () => {
 		try {
 			const { data } = await axiosInstance.get('/auth/logout', { withCredentials: true })
-			console.log('logout', data)
 			set({ accessToken: '', isLoggedIn: false })
 			useUserStore.getState().clearUser()
 		} catch (error) {

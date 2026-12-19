@@ -29,6 +29,21 @@ axiosInstance.interceptors.request.use((config) => {
 	return config
 })
 
+let refreshPromise: Promise<boolean> | null = null
+
+const refreshToken = () => {
+	if (!refreshPromise) {
+		refreshPromise = useAuthStore
+			.getState()
+			.refreshAccessToken()
+			.finally(() => {
+				refreshPromise = null
+			})
+	}
+
+	return refreshPromise
+}
+
 axiosInstance.interceptors.response.use(
 	(res) => res,
 	async (err) => {
@@ -48,12 +63,9 @@ axiosInstance.interceptors.response.use(
 		originalRequest._retry = true
 
 		try {
-			const success = await useAuthStore.getState().refreshAccessToken()
+			const success = await refreshToken()
 
 			if (!success) {
-				useAuthStore.getState().logout()
-				window.location.replace('/auth/login')
-
 				return Promise.reject(err)
 			}
 
@@ -63,10 +75,43 @@ axiosInstance.interceptors.response.use(
 
 			return axiosInstance(originalRequest)
 		} catch (error) {
-			useAuthStore.getState().logout()
-			window.location.replace('/auth/login')
-
 			return Promise.reject(error)
 		}
+	}
+)
+
+axiosInstance.interceptors.request.use((config) => {
+	const token = useAuthStore.getState().accessToken
+
+	console.log('🚀 API REQUEST', {
+		url: config.url,
+		method: config.method,
+		hasToken: Boolean(token),
+		tokenPreview: token ? `${token.slice(0, 15)}...` : null,
+	})
+
+	if (token) {
+		config.headers.Authorization = `Bearer ${token}`
+	}
+
+	return config
+})
+
+axiosInstance.interceptors.response.use(
+	(res) => {
+		console.log('✅ API RESPONSE', {
+			url: res.config.url,
+			status: res.status,
+		})
+
+		return res
+	},
+	async (err) => {
+		console.log('❌ API ERROR', {
+			url: err.config?.url,
+			status: err.response?.status,
+			message: err.response?.data?.message,
+			hasToken: Boolean(useAuthStore.getState().accessToken),
+		})
 	}
 )

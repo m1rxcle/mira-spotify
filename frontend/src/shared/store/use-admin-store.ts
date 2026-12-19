@@ -110,8 +110,6 @@ export const useAdminStore = create<AdminStore>()((set) => ({
 		try {
 			const response = await axiosInstance.get(`/admin/users`)
 
-			console.log('Response users', response)
-
 			set({ allUsers: response.data })
 		} catch (error) {
 			console.error('Error getting users', error)
